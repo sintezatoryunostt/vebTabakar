@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ | Food Construct</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kablammo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lab1.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html">О нас</a>
+            <a href="lunch.html">Собрать ланч</a>
+            <a href="#">Заказы</a>
+            <a href="back.html">Обратная связь</a>
+            <a href="enter.html">Вход</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+    <main>
+        <section class="order-section">
+            <h2>Оформить заказ</h2>
+            <h3>Состав заказа</h3>
+            <div id="order-list" class="dishes" style="margin-bottom: 40px;"></div>
+            <p id="empty-order-msg" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="lunch.html">Собрать ланч</a>.</p>
+            <h3>Оформление заказа</h3>
+            <form action="" method="POST" class="order-form" id="checkout-form">
+                <div class="form-column">
+                    <h3>Ваш заказ</h3>
+                    <div id="checkout-summary"></div>
+                    <div class="order-total" style="margin-top: 20px;">
+                        <p class="order-total__title">Стоимость заказа</p>
+                        <p class="order-total__value"><span id="checkout-total">0</span> ₽</p>
+                    </div>
+                </div>
+
+                <div class="form-column">
+                    <h3>Ваши данные</h3>
+                    <div class="form-group">
+                        <label for="username">Имя</label>
+                        <input type="text" id="username" name="full_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group form-group--checkbox">
+                        <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                        <label for="subscribe">Получать информацию о скидках и акциях</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Номер телефона</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Адрес доставки</label>
+                        <input type="text" id="address" name="delivery_address" required>
+                    </div>
+                    <fieldset class="delivery-fieldset">
+                        <legend>Время доставки:</legend>
+                        <div class="radio-group">
+                            <input type="radio" id="time-asap" name="delivery_type" value="now" checked required>
+                            <label for="time-asap">Как можно скорее</label>
+                        </div>
+                        <div class="radio-group">
+                            <input type="radio" id="time-specific" name="delivery_type" value="by_time">
+                            <label for="time-specific">К указанному времени</label>
+                        </div>
+                    </fieldset>
+                    <div class="form-group">
+                        <label for="delivery-time">Укажите время доставки</label>
+                        <input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00" step="300">
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Комментарий</label>
+                        <textarea id="comment" name="comment" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Отправить</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer id="contacts">
+        <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+    </footer>
+
+    <template id="template-delete">
+        <div class="dish card_out" style="position: relative;">
+            <img src="" alt="">
+            <p class="dish__price"></p>
+            <p class="dish__name"></p>
+            <p class="dish__weight"></p>
+            <button class="dish__btn delete-btn" type="button" style="background-color: #ffcccc;">Удалить</button>
+        </div>
+    </template>
+
+    <div id="notification-container"></div>
+    <script src="order.js"></script>
+</body>
+</html>

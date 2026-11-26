@@ -381,6 +381,42 @@
     border-color: green;
 }
 
+.checkout-panel {
+    position: sticky;
+    bottom: 0;
+    background-color: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    text-align: center;
+}
+
+.checkout-panel__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn-checkout {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+/* Если комбо не собрано, ссылка неактивна */
+.btn-checkout.disabled {
+    background-color: #ccc;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
 @media (max-width: 800px) {
     .dishes {
         grid-template-columns: repeat(2, 1fr);
