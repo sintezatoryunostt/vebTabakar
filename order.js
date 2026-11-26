@@ -1,18 +1,16 @@
-const API_KEY = 'ТВОЙ_УНИКАЛЬНЫЙ_КЛЮЧ_СЮДА'; 
-const API_URL = 'https://edu.std-900.ist.mospolytech.ru';
-
 async function initCheckout() {
     try {
         const response = await fetch('dish.json');
+        if (!response.ok) throw new Error('Ошибка загрузки меню');
         const DISHES = await response.json();
         const savedOrder = localStorage.getItem('userOrder');
         const order = savedOrder ? JSON.parse(savedOrder) : { soup: '', mainDish: '', salads: '', drink: '', desserts: '' };
-        
         renderOrderList(order, DISHES);
         renderSummary(order, DISHES);
 
     } catch (error) {
-        console.error('Ошибка:', error);
+        console.error('Ошибка инициализации:', error);
+        alert('Не удалось загрузить данные для оформления заказа.');
     }
 }
 
@@ -41,7 +39,6 @@ function renderOrderList(order, DISHES) {
 
                 order[category] = '';
                 localStorage.setItem('userOrder', JSON.stringify(order));
-
                 renderOrderList(order, DISHES);
                 renderSummary(order, DISHES);
             });
