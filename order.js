@@ -109,25 +109,18 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
     if (order.drink) data.drink_id = DISHES.find(d => d.keyword === order.drink)?.id;
     if (order.desserts) data.dessert_id = DISHES.find(d => d.keyword === order.desserts)?.id;
 
-    try {
-        const apiResponse = await fetch(`${API_URL}/labs/api/orders?api_key=${API_KEY}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
-
-        if (apiResponse.ok) {
-            alert('Заказ успешно оформлен!');
-            localStorage.removeItem('userOrder');
-            window.location.href = 'lunch.html'; 
-        } else {
-            const err = await apiResponse.json();
-            alert('Ошибка сервера: ' + (err.error || 'Попробуйте позже'));
-        }
+     try {
+        await new Promise(resolve => setTimeout(resolve, 500)); 
+        const history = JSON.parse(localStorage.getItem('ordersHistory') || '[]');
+        data.id = Math.floor(Math.random() * 10000);
+        history.push(data);
+        localStorage.setItem('ordersHistory', JSON.stringify(history));
+        localStorage.removeItem('userOrder');
+        alert('Заказ успешно оформлен!');
+        window.location.href = 'lunch.html'; 
     } catch (error) {
-        alert('Ошибка сети. Проверьте подключение.');
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при оформлении.');
     }
 });
 
