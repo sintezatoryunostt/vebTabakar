@@ -36,13 +36,16 @@ function renderOrderList(order, DISHES) {
             card.querySelector('.dish__name').textContent = dish.name;
             card.querySelector('.dish__weight').textContent = dish.count;
             card.querySelector('.delete-btn').addEventListener('click', function() {
-
                 order[category] = '';
-                localStorage.setItem('userOrder', JSON.stringify(order));
+                const isEmpty = !order.soup && !order.mainDish && !order.salads && !order.drink && !order.desserts;
+                if (isEmpty) {
+                    localStorage.removeItem('userOrder');
+                } else {
+                    localStorage.setItem('userOrder', JSON.stringify(order));
+                }
                 renderOrderList(order, DISHES);
                 renderSummary(order, DISHES);
             });
-
             container.appendChild(card);
         }
     }
