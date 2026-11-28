@@ -90,9 +90,14 @@ function renderSummary(order, DISHES) {
 document.getElementById('checkout-form').addEventListener('submit', async function(event) {
     event.preventDefault();
     const formData = new FormData(this);
+     const savedOrder = localStorage.getItem('userOrder');
+    const order = savedOrder ? JSON.parse(savedOrder) : {};
+    if (!order || (!order.soup && !order.mainDish && !order.salads && !order.drink && !order.desserts)) {
+        alert('Ваш заказ пуст. Добавьте хотя бы одно блюдо на странице "Собрать ланч".');
+        return;
+    }
     const response = await fetch('dish.json');
     const DISHES = await response.json();
-    const order = JSON.parse(localStorage.getItem('userOrder'));
     const data = {
         full_name: formData.get('full_name'),
         email: formData.get('email'),
