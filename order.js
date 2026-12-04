@@ -90,7 +90,35 @@ function renderSummary(order, DISHES) {
 document.getElementById('checkout-form').addEventListener('submit', async function(event) {
     event.preventDefault();
     const formData = new FormData(this);
-     const savedOrder = localStorage.getItem('userOrder');
+    const deliveryType = formData.get('delivery_type');
+    let deliveryTime = formData.get('delivery_time');
+    if (deliveryType === 'by_time') {
+        if (!deliveryTime) {
+            alert('Пожалуйста, укажите время доставки.');
+            return;
+        }
+        const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/;
+        if (!timeRegex.test(deliveryTime)) {
+            alert('Неверный формат времени. Используйте ЧЧ:ММ.');
+            return;
+        }
+        const [hours, minutes] = deliveryTime.split(':');
+        if (parseInt(minutes) % 5 !== 0) {
+            alert('Время доставки должно быть кратно 5 минутам.');
+            return;
+        }
+        const timeAsMinutes = parseInt(hours) * 60 + parseInt(minutes);
+        if (timeAsMinutes < 7 * 60 || timeAsMinutes > 23 * 60) {
+            alert('Доступное время доставки с 7:00 до 23:00.');
+            return;
+        }
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        if (timeAsMinutes < currentMinutes) {
+            alert('Время доставки не может быть раньше текущего времени.');
+            return;
+        }}
+    const savedOrder = localStorage.getItem('userOrder');
     const order = savedOrder ? JSON.parse(savedOrder) : {};
     if (!order || (!order.soup && !order.mainDish && !order.salads && !order.drink && !order.desserts)) {
         alert('Ваш заказ пуст. Добавьте хотя бы одно блюдо на странице "Собрать ланч".');
