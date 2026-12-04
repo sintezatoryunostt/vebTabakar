@@ -1,0 +1,93 @@
+.history-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+}
+.history-table th, 
+.history-table td { 
+    padding: 12px; 
+    border-bottom: 1px solid #ddd; 
+    text-align: left; 
+    vertical-align: top; 
+}
+.history-table th { 
+    font-weight: bold; 
+    background-color: #f9f9f9; 
+}
+.action-btn { 
+    cursor: pointer; 
+    background: none; 
+    border: none; 
+    font-size: 18px; 
+    margin: 0 5px; 
+    transition: transform 0.2s;
+}
+.action-btn:hover {
+    transform: scale(1.2);
+}
+.modal-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    background: rgba(0, 0, 0, 0.5); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 1000; 
+}
+
+.modal-box { 
+    background: #fff; 
+    padding: 30px; 
+    border-radius: 15px; 
+    width: 100%; 
+    max-width: 500px; 
+    position: relative; 
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal-close { 
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    cursor: pointer; 
+    font-size: 20px; 
+    background: none; 
+    border: none; 
+    color: #666;
+}
+.modal-close:hover {
+    color: #000;
+}
+.modal-box h3 { 
+    margin-top: 0; 
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.modal-box p {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+.modal-box form label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+.modal-box form input[type="text"],
+.modal-box form input[type="email"],
+.modal-box form input[type="tel"],
+.modal-box form input[type="time"],
+.modal-box form textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+    font-family: inherit;
+    font-size: 14px;
+}
