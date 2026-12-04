@@ -124,6 +124,27 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
         alert('Ваш заказ пуст. Добавьте хотя бы одно блюдо на странице "Собрать ланч".');
         return;
     }
+    const { soup, mainDish, salads, drink, desserts } = order;
+    let errorMessage = '';
+    if (soup && mainDish && salads && !drink) {
+        errorMessage = "Выберите напиток";
+    }
+    else if (soup && !mainDish && !salads) {
+        errorMessage = "Выберите главное блюдо/салат/стартер";
+    }
+    else if (salads && !soup && !mainDish) {
+        errorMessage = "Выберите суп или главное блюдо";
+    }
+    else if ((drink || desserts) && !soup && !mainDish && !salads) {
+        errorMessage = "Выберите главное блюдо";
+    }
+    else if (mainDish && !soup && !salads && !drink) {
+         errorMessage = "Выберите салат или напиток";
+    }
+    if (errorMessage) {
+        alert(errorMessage + '. Пожалуйста, вернитесь на страницу "Собрать ланч" и дополните заказ.');
+        return;
+    }
     const response = await fetch('dish.json');
     const DISHES = await response.json();
     const data = {
