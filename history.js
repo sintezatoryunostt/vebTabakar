@@ -2,7 +2,11 @@ async function initHistory() {
     const response = await fetch('dish.json');
     const DISHES = await response.json();
     let history = JSON.parse(localStorage.getItem('ordersHistory') || '[]');
-    history.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    history.sort((a, b) => {
+        const dateA = new Date(a.created_at).getTime() || 0;
+        const dateB = new Date(b.created_at).getTime() || 0;
+        return dateB - dateA;
+    });
     renderTable(history, DISHES);
 }
 
@@ -11,35 +15,54 @@ function renderTable(history, DISHES) {
     tbody.innerHTML = '';
 
     if (history.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Вы еще не сделали ни одного заказа.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px;">Вы еще не сделали ни одного заказа.</td></tr>';
         return;
     }
 
     history.forEach((order, index) => {
         const tr = document.createElement('tr');
-        const date = new Date(order.created_at).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        let dateStr = 'Дата неизвестна';
+        if (order.created_at) {
+            const dateObj = new Date(order.created_at);
+            if (!isNaN(dateObj.getTime())) {
+                dateStr = dateObj.toLocaleString('ru-RU', { 
+                    day: '2-digit', month: '2-digit', year: 'numeric', 
+                    hour: '2-digit', minute: '2-digit' 
+                });
+            }
+        }
         const dishNames = [];
         let total = 0;
-        ['soup_id', 'main_course_id', 'salad_id', 'drink_id', 'dessert_id'].forEach(cat => {
-            if (order[cat]) {
-                const dish = DISHES.find(d => d.keyword === order[cat]);
+        const keys = ['soup_id', 'main_course_id', 'salad_id', 'drink_id', 'dessert_id'];
+        
+        keys.forEach(key => {
+            const dishKeyword = order[key];
+            if (dishKeyword && dishKeyword !== 'undefined' && dishKeyword !== 'null') {
+                const dish = DISHES.find(d => d.keyword === dishKeyword || d.id == dishKeyword);
+                
                 if (dish) {
                     dishNames.push(dish.name);
                     total += dish.price;
+                } else {
+                    dishNames.push(dishKeyword); 
                 }
             }
         });
-        const deliveryTime = order.delivery_type === 'by_time' ? order.delivery_time : 'Как можно скорее (с 7:00 до 23:00)';
+        const deliveryTime = order.delivery_type === 'by_time' ? (order.delivery_time || 'Не указано') : 'Как можно скорее (с 7:00 до 23:00)';
+        const safeName = (order.full_name || '').replace(/'/g, "\\'");
+        const safeComment = (order.comment || '').replace(/'/g, "\\'");
+        const safeAddress = (order.delivery_address || '').replace(/'/g, "\\'");
+        const safeEmail = (order.email || '').replace(/'/g, "\\'");
 
         tr.innerHTML = `
             <td>${index + 1}</td>
-            <td>${date}</td>
-            <td>${dishNames.join(', ')}</td>
+            <td>${dateStr}</td>
+            <td>${dishNames.length > 0 ? dishNames.join(', ') : '<i>Нет данных</i>'}</td>
             <td>${total} ₽</td>
             <td>${deliveryTime}</td>
             <td>
-                <button class="action-btn" onclick="openDetails(${order.id}, '${order.full_name}', '${order.delivery_address}', '${order.delivery_type}', '${order.delivery_time || ''}', '${order.phone}', '${order.email}', '${order.comment || ''}')">👁️</button>
-                <button class="action-btn" onclick="openEdit(${order.id}, '${order.full_name}', '${order.email}', '${order.phone}', '${order.delivery_address}', '${order.delivery_type}', '${order.delivery_time || ''}', '${order.comment || ''}')">✏️</button>
+                <button class="action-btn" onclick="openDetails(${order.id}, '${safeName}', '${safeAddress}', '${order.delivery_type}', '${order.delivery_time || ''}', '${order.phone || ''}', '${safeEmail}', '${safeComment}')">👁️</button>
+                <button class="action-btn" onclick="openEdit(${order.id}, '${safeName}', '${safeEmail}', '${order.phone || ''}', '${safeAddress}', '${order.delivery_type}', '${order.delivery_time || ''}', '${safeComment}')">✏️</button>
                 <button class="action-btn" onclick="openDelete(${order.id})">🗑️</button>
             </td>
         `;
@@ -49,7 +72,6 @@ function renderTable(history, DISHES) {
 function openDetails(id, full_name, address, type, time, phone, email, comment) {
     const modal = document.getElementById('modal-container');
     const deliveryTime = type === 'by_time' ? time : 'Как можно скорее';
-    
     modal.innerHTML = `
         <div class="modal-overlay">
             <div class="modal-box">
@@ -61,9 +83,7 @@ function openDetails(id, full_name, address, type, time, phone, email, comment) 
                 <p><strong>Телефон:</strong> ${phone}</p>
                 <p><strong>Email:</strong> ${email}</p>
                 <p><strong>Комментарий:</strong> ${comment || 'Нет'}</p>
-                <div style="text-align: right; margin-top: 20px;">
-                    <button class="btn" onclick="closeModal()">ОК</button>
-                </div>
+                <div style="text-align: right; margin-top: 20px;"><button class="btn" onclick="closeModal()">ОК</button></div>
             </div>
         </div>
     `;
@@ -80,14 +100,12 @@ function openEdit(id, name, email, phone, address, type, time, comment) {
                     <label>Email: <input type="email" id="edit-email" value="${email}" required></label>
                     <label>Телефон: <input type="tel" id="edit-phone" value="${phone}" required></label>
                     <label>Адрес: <input type="text" id="edit-address" value="${address}" required></label>
-                    
                     <div style="display: flex; gap: 10px;">
                         <label><input type="radio" name="edit-type" value="now" ${type === 'now' ? 'checked' : ''}> Как можно скорее</label>
                         <label><input type="radio" name="edit-type" value="by_time" ${type === 'by_time' ? 'checked' : ''}> Ко времени</label>
                     </div>
                     <label>Время: <input type="time" id="edit-time" value="${time}"></label>
                     <label>Комментарий: <textarea id="edit-comment">${comment}</textarea></label>
-
                     <div style="text-align: right; margin-top: 10px;">
                         <button type="button" class="btn" onclick="closeModal()">Отмена</button>
                         <button type="submit" class="btn" style="background-color: green; color: white;">Сохранить</button>
@@ -96,7 +114,6 @@ function openEdit(id, name, email, phone, address, type, time, comment) {
             </div>
         </div>
     `;
-
     document.getElementById('edit-form').addEventListener('submit', function(e) {
         e.preventDefault();
         saveEdit(id);
@@ -105,7 +122,6 @@ function openEdit(id, name, email, phone, address, type, time, comment) {
 function saveEdit(id) {
     let history = JSON.parse(localStorage.getItem('ordersHistory') || '[]');
     const orderIndex = history.findIndex(o => o.id === id);
-    
     if (orderIndex !== -1) {
         history[orderIndex].full_name = document.getElementById('edit-name').value;
         history[orderIndex].email = document.getElementById('edit-email').value;
@@ -114,11 +130,10 @@ function saveEdit(id) {
         history[orderIndex].delivery_type = document.querySelector('input[name="edit-type"]:checked').value;
         history[orderIndex].delivery_time = document.getElementById('edit-time').value;
         history[orderIndex].comment = document.getElementById('edit-comment').value;
-
         localStorage.setItem('ordersHistory', JSON.stringify(history));
         closeModal();
         alert('Заказ успешно изменён!');
-        initHistory(); 
+        initHistory();
     }
 }
 
@@ -140,14 +155,13 @@ function openDelete(id) {
 }
 function confirmDelete(id) {
     let history = JSON.parse(localStorage.getItem('ordersHistory') || '[]');
-    history = history.filter(order => order.id !== id); 
-    
+    history = history.filter(order => order.id !== id);
     localStorage.setItem('ordersHistory', JSON.stringify(history));
     closeModal();
     alert('Заказ успешно удален!');
     initHistory();
 }
-    
+
 function closeModal() {
     document.getElementById('modal-container').innerHTML = '';
 }
