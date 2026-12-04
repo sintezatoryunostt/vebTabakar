@@ -112,11 +112,11 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
     if (data.delivery_type === 'by_time') {
         data.delivery_time = formData.get('delivery_time');
     }
-    if (order.soup) data.soup_id = DISHES.find(d => d.keyword === order.soup)?.id;
-    if (order.mainDish) data.main_course_id = DISHES.find(d => d.keyword === order.mainDish)?.id;
-    if (order.salads) data.salad_id = DISHES.find(d => d.keyword === order.salads)?.id;
-    if (order.drink) data.drink_id = DISHES.find(d => d.keyword === order.drink)?.id;
-    if (order.desserts) data.dessert_id = DISHES.find(d => d.keyword === order.desserts)?.id;
+    if (order.soup) data.soup_id = order.soup;
+    if (order.mainDish) data.main_course_id = order.mainDish;
+    if (order.salads) data.salad_id = order.salads;
+    if (order.drink) data.drink_id = order.drink;
+    if (order.desserts) data.dessert_id = order.desserts;
 
      try {
         await new Promise(resolve => setTimeout(resolve, 500)); 
