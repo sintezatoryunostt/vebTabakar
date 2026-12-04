@@ -120,16 +120,53 @@ function openEdit(id, name, email, phone, address, type, time, comment) {
     });
 }
 function saveEdit(id) {
+    const name = document.getElementById('edit-name').value;
+    const email = document.getElementById('edit-email').value;
+    const phone = document.getElementById('edit-phone').value;
+    const address = document.getElementById('edit-address').value;
+    const type = document.querySelector('input[name="edit-type"]:checked').value;
+    let time = document.getElementById('edit-time').value;
+    const comment = document.getElementById('edit-comment').value;
+    if (type === 'by_time') {
+        if (!time) {
+            alert('Пожалуйста, укажите время доставки.');
+            return;
+        }
+        const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/;
+        if (!timeRegex.test(time)) {
+            alert('Неверный формат времени. Используйте ЧЧ:ММ.');
+            return;
+        }
+
+        const [hours, minutes] = time.split(':');
+        if (parseInt(minutes) % 5 !== 0) {
+            alert('Время доставки должно быть кратно 5 минутам.');
+            return;
+        }
+        const timeAsMinutes = parseInt(hours) * 60 + parseInt(minutes);
+        if (timeAsMinutes < 7 * 60 || timeAsMinutes > 23 * 60) {
+            alert('Доступное время доставки с 7:00 до 23:00.');
+            return;
+        }
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        if (timeAsMinutes < currentMinutes) {
+            alert('Время доставки не может быть раньше текущего времени.');
+            return;}
+        } else {
+            time = "";
+        }
     let history = JSON.parse(localStorage.getItem('ordersHistory') || '[]');
     const orderIndex = history.findIndex(o => o.id === id);
     if (orderIndex !== -1) {
-        history[orderIndex].full_name = document.getElementById('edit-name').value;
-        history[orderIndex].email = document.getElementById('edit-email').value;
-        history[orderIndex].phone = document.getElementById('edit-phone').value;
-        history[orderIndex].delivery_address = document.getElementById('edit-address').value;
-        history[orderIndex].delivery_type = document.querySelector('input[name="edit-type"]:checked').value;
-        history[orderIndex].delivery_time = document.getElementById('edit-time').value;
-        history[orderIndex].comment = document.getElementById('edit-comment').value;
+        history[orderIndex].full_name = name;
+        history[orderIndex].email = email;
+        history[orderIndex].phone = phone;
+        history[orderIndex].delivery_address = address;
+        history[orderIndex].delivery_type = type;
+        history[orderIndex].delivery_time = time;
+        history[orderIndex].comment = comment;
+        history[orderIndex].updated_at = new Date().toISOString();
         localStorage.setItem('ordersHistory', JSON.stringify(history));
         closeModal();
         alert('Заказ успешно изменён!');
