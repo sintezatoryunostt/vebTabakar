@@ -1,0 +1,107 @@
+body {
+    background-color: #f5c6d0 !important; 
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+h1{
+    font-family: 'Kablammo', cursive !important;
+    color: white !important;
+    
+}
+h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Kablammo', cursive !important;
+    color: #4b4b20 !important; 
+}
+
+.text-white h1, .text-white h2, .text-white h3 {
+    color: white !important;
+}
+
+.btn-dark, .btn-custom {
+    background-color: green !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 30px !important; 
+    font-weight: bold !important;
+    padding: 10px 30px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-dark:hover, .btn-custom:hover {
+    background-color: darkgreen !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-outline-dark {
+    color: green !important;
+    border-color: green !important;
+    border-radius: 30px !important;
+    font-weight: bold !important;
+}
+
+.btn-outline-dark:hover {
+    background-color: green !important;
+    color: white !important;
+}
+
+.bg-light {
+    background-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.bg-dark {
+    background-color: #2c2c2c !important;
+    border-top: 4px solid #4b4b20 !important;
+}
+
+.navbar {
+    background-color: rgba(255, 255, 255, 0.8) !important; 
+    backdrop-filter: blur(5px); 
+    border-bottom: 2px solid #4b4b20 !important;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('vebTabakar/eda.jpg') center/cover no-repeat;
+    color: white !important;
+    padding: 100px 0;
+    border-bottom: 4px solid #4b4b20;
+}
+
+.hero-section p {
+    color: #f0f0f0; 
+    font-size: 1.2rem;
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border: 2px solid #4b4b20 !important; 
+    border-radius: 10px !important;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.3) !important;
+    border-color: green !important;
+}
+.bg-dark h2, 
+.bg-dark h3, 
+.bg-dark h4 {
+    color: #ffffff !important;
+}
+
+.bg-dark ul li {
+    color: #e0e0e0 !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important; 
+}
+
+.bg-dark ul li a {
+    color: #90ee90 !important; 
+    text-decoration: none;
+}
+
+.bg-dark ul li a:hover {
+    text-decoration: underline;
+}
+
+.bg-dark .form-label {
+    color: #ffffff !important;
+}
